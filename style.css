@@ -596,6 +596,21 @@ a {
   cursor: grab; /* Ubah cursor menjadi grab */
 }
 
+.tagbright {
+  background-image: url(assets/img/Beranda/tagbright.png);
+  background-position: bottom;
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding-top: 3rem;
+  padding-bottom: 2rem;
+}
+
+.tagbright p {
+  width: 300px;
+  font-size: 30px;
+  font-weight: bold;
+}
+
 .kuis {
   display: flex;
   justify-content: space-between;
@@ -626,6 +641,39 @@ a {
 
 .kuisimg {
   width: 100%;
+}
+
+
+/* Hide the default radio button */
+.rating input[type="radio"] {
+  display: none;
+}
+
+/* Style the label to show stars */
+.rating label {
+  font-size: 32px;
+  color: gray;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+/* Highlight stars when a radio button is selected */
+.rating input[type="radio"]:checked ~ label,
+.rating input[type="radio"]:checked ~ label:hover,
+.rating input[type="radio"]:checked ~ label ~ label {
+  color: gold;
+}
+
+/* Add hover effect */
+.rating label:hover,
+.rating label:hover ~ label {
+  color: orange;
+}
+
+/* Reverse layout for intuitive selection */
+.rating {
+  display: inline-flex;
+  flex-direction: row-reverse;
 }
 
 .card-container:active {
@@ -914,8 +962,9 @@ textarea {
 }
 
 button[type="submit"] {
-  background-color: var(--tertiary-color);
-  color: white;
+  background-color: var(--yellow);
+  color: black;
+  font-weight: bold;
   border: none;
   border-radius: 4px;
   cursor: pointer;
@@ -935,8 +984,8 @@ button[type="submit"] {
 
 button[type="submit"]:hover {
   background-color: transparent;
-  border: var(--tertiary-color) solid 1px;
-  color: var(--tertiary-color);
+  border: var(--yellow) solid 1px;
+  color: var(--yellow);
 }
 
 .definisi {
@@ -1497,6 +1546,30 @@ button[type="submit"]:hover {
 
 .regemail {
   gap: 1rem;
+}
+
+
+.feedback {
+
+}
+
+.feed-wrap {
+  background-color: var(--blue);
+  padding: 1rem;
+  gap: 10px;
+  border-radius: 25px;
+}
+
+.feedback-card {
+  background-color: #e8f8fb;
+  border-radius: 15px;
+}
+.feedback-card .rating {
+  color: #ffc107; /* Color for stars */
+  font-size: 20px;
+}
+.feedback-card .username {
+  font-weight: bold;
 }
 
 /* Mobile */
