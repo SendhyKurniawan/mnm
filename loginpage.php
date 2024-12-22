@@ -23,6 +23,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             // Mengatur session
             $_SESSION['loggedin'] = true;
             $_SESSION['no_telepon'] = $row['no_telepon']; // Menyimpan no_telepon pengguna dalam session
+            $_SESSION['id_user'] = $row['id_user']; // Menyimpan no_telepon pengguna dalam session
             $_SESSION['nama'] = $row['nama']; // Menyimpan nama pengguna dalam session
 
             header("Location: index.php");

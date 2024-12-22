@@ -8,9 +8,18 @@ $heroTitle1 = "Jenis Jenis";
 $heroTitle2 = "Kekerasan Seksual!";
 $heroSubtitle = "Mari bergerak bersama, semua pihak termasuk Anda berperan penting dalam pencegahan dan penanganan kekerasan seksual.";
 $heroButtonLabel = "Cek Artikel";
-$heroImageSrc = "assets/img/brightedu/BrightEdu_Hero.png";
+$heroImageSrc = "assets/img/ilustrasiartikel/eduheader.png";
 include 'hero.php';
 ?>
+
+<style>
+    .heroimg-wrap{
+        width: 100%;
+    }
+    .heroimg {
+        right: -50px;
+    }
+</style>
 
 <section class="artikel p-5 fade-in top">
     <p>

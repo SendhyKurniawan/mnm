@@ -34,7 +34,7 @@
                     <a href="pencegahan.php">Jenis Jenis Kekerasan Seksual</a>
                 </div>
             </li>
-            <li class="fade-in top"><a href="#">Bright Toon</a></li>
+            <li class="fade-in top"><a href="brightoon.php">Bright Toon</a></li>
             <li class="fade-in top"><a href="kuis.php">Ikuti Kuis</a></li>
             <li class="fade-in top"><a href="about.php">Tentang Kami</a></li>
             <?php

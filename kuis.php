@@ -30,34 +30,53 @@ if (!isset($_SESSION['answers'])) {
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (isset($_POST['answer'])) {
+        // Simpan jawaban untuk pertanyaan saat ini
         $_SESSION['answers'][$step - 1] = $_POST['answer'];
     }
 
     if (isset($_POST['next'])) {
+        // Pindah ke pertanyaan berikutnya
         header("Location: kuis.php?page=" . ($step + 1));
         exit();
     } elseif (isset($_POST['prev'])) {
+        // Kembali ke pertanyaan sebelumnya
         header("Location: kuis.php?page=" . ($step - 1));
         exit();
     } elseif (isset($_POST['submit'])) {
-        // Simpan jawaban ke database
-        $id_user = $_SESSION['id_user']; // ID pengguna yang login
-        $answers = $_SESSION['answers'];
+        // Persiapkan data untuk penyimpanan
+        $answers = $_SESSION['answers']; // Semua jawaban pengguna
+        $id_user = $_SESSION['id_user']; // Ambil ID pengguna dari sesi
+        $nama_user = $_SESSION['nama']; // Nama pengguna
 
-        foreach ($questions as $index => $question) {
-            $id_soal = $question['id'];
-            $jawaban = $answers[$index];
+        // Persiapkan query untuk menyimpan semua jawaban dalam satu baris
+        $stmt = $conn->prepare("INSERT INTO jawaban 
+            (id_user, nama, jawaban1, jawaban2, jawaban3, jawaban4, jawaban5, jawaban6, jawaban7, jawaban8, jawaban9, jawaban10) 
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
 
-            $stmt = $conn->prepare("INSERT INTO jawaban (id_user, id_soal, jawaban) VALUES (?, ?, ?)");
-            $stmt->bind_param("iis", $id_user, $id_soal, $jawaban);
-            $stmt->execute();
+        // Bind parameter untuk setiap jawaban
+        $stmt->bind_param(
+            "isssssssssss", 
+            $id_user, 
+            $nama_user, 
+            $answers[0], $answers[1], $answers[2], $answers[3], $answers[4], 
+            $answers[5], $answers[6], $answers[7], $answers[8], $answers[9]
+        );
+
+        // Eksekusi pernyataan
+        if ($stmt->execute()) {
+            // Jika berhasil, hapus sesi jawaban
+            unset($_SESSION['answers']);
+            header("Location: index.php"); // Redirect ke halaman selesai
+            exit();
+        } else {
+            // Jika gagal, tampilkan error
+            echo "Terjadi kesalahan: " . $stmt->error;
         }
 
-        unset($_SESSION['answers']);
-        header("Location: index.php");
-        exit();
+        $stmt->close(); // Tutup statement
     }
 }
+
 
 include 'header.php';
 ?>

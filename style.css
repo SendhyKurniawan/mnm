@@ -319,6 +319,8 @@ a {
   justify-content: center;
 }
 
+
+
 .heroimg {
   width: 100%;
   object-fit: cover;
@@ -1225,7 +1227,7 @@ button[type="submit"]:hover {
 }
 
 .about {
-  background-color: var(--yellow);
+  background-color: var(--beige);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1305,15 +1307,16 @@ button[type="submit"]:hover {
 .timcard {
   position: relative;
   border-radius: 12px;
-  background-color: var(--secondary-color);
+  background-color: var(--blue);
   max-width: 244px;
   max-height: 244px;
   overflow: hidden;
 }
 
 .timcard-img {
-  max-width: 244px;
-  max-height: 244px;
+  
+  max-width: 300px;
+  max-height: 300px;
 }
 
 .timcard-body {
@@ -1596,6 +1599,11 @@ button[type="submit"]:hover {
 
 .artikel li {
   list-style-type: circle;
+}
+
+.artikel img {
+  display: block;
+    margin: 0 auto;
 }
 
 .ilustrasisoal {

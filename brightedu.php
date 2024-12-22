@@ -30,7 +30,7 @@ include 'hero.php';
                     </div>
                 </div>
                 <div class="col-md-6">
-                <img src="assets/img/brightedu/" class="img-fluid rounded-start" alt="...">
+                <img src="assets/img/ilustrasiartikel/Pengertian kekerasan seksual_.jpg" class="img-fluid rounded-start" alt="...">
                 </div>
                 </div>
                 </div>
@@ -51,26 +51,7 @@ include 'hero.php';
                     </div>
                 </div>
                 <div class="col-md-6">
-                <img src="assets/img/brightedu/" class="img-fluid rounded-start" alt="...">
-                </div>
-                </div>
-                </div>
-            </div>
-            <div class="col-lg-8 outer fade-in left">
-                <div class="card">
-                <div class="row g-0">
-                <div class="col-md-6">
-                    <img class="desainaneh img-fluid" src="assets/img/brightedu/BrightEdu_TandaKekerasanSeksual.png" alt="">
-                    <div class="card-body">
-                        <h5 class="card-title ">Tanda-tanda Kekerasan seksual</h5>
-                        <p class="card-text">Kekerasan seksual termasuk salah satu masalah sosial yang dapat terjadi di berbagai lapisan masyarakat</p>
-                        <a href="">
-                        <button class="btnmainhero">Baca Artikel</button>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                <img src="assets/img/brightedu/" class="img-fluid rounded-start" alt="...">
+                <img src="assets/img/ilustrasiartikel/Jenis jenis kekerasan seksual_.jpg" class="img-fluid rounded-start" alt="...">
                 </div>
                 </div>
                 </div>
