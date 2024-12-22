@@ -27,11 +27,11 @@
             <li class="fade-in top"><a href="index.php">Beranda</a></li>
             <li class="dropdown fade-in top">
                 <div class="dropbtn">
-                    <a href="definisi.php">Bright Edu</a>
+                    <a href="brightedu.php">Bright Edu</a>
                 </div>
                 <div class="dropdown-content">
-                    <a href="definisi.php">Definisi, Jenis & Bentuk</a>
-                    <a href="pencegahan.php">Pencegahan & Penanganan</a>
+                    <a href="definisi.php">Pengertian & Contoh Kekerasan Seksual</a>
+                    <a href="pencegahan.php">Jenis Jenis Kekerasan Seksual</a>
                 </div>
             </li>
             <li class="fade-in top"><a href="#">Bright Toon</a></li>
@@ -46,7 +46,6 @@
         </div>
         <div class="userdetail fade-in top">
             <p>' . htmlspecialchars($_SESSION['nama']) . '</p>
-            <p>' . htmlspecialchars($_SESSION['nim']) . '</p>
         </div>
     </li>';
             } else {

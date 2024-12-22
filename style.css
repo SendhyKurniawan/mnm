@@ -106,16 +106,6 @@ a {
   position: relative;
 }
 
-.dropbtn {
-  border-radius: 4px;
-  padding-right: 1rem;
-}
-
-.dropbtn:hover {
-  background-color: var(--yellow);
-  transition: background-color 0.2s;
-}
-
 .dropdown-content {
   display: none;
   position: absolute;
@@ -222,6 +212,7 @@ a {
   align-items: center;
   position: relative;
   padding-bottom: 2rem;
+  padding: 5rem;
 }
 
 .header-wrap {
@@ -241,7 +232,7 @@ a {
 
 .bersamakita,
 .hentikan {
-  color: var(--primary-color);
+  color: var(--blue);
   font-size: 48px;
   font-weight: 700;
   line-height: 72px;
@@ -286,6 +277,7 @@ a {
   font-weight: 700;
   word-wrap: break-word;
 }
+
 .btnmainhero {
   height: 64px;
   width: fit-content;
@@ -319,7 +311,7 @@ a {
 }
 
 .heroimg-wrap {
-  width: 100%;
+  width: 130%;
   height: 100%;
   position: relative;
   display: flex;
@@ -332,7 +324,7 @@ a {
   object-fit: cover;
   position: absolute;
   bottom: -2rem;
-  right: 0;
+  right: 100px;
 }
 
 .blankspace {
@@ -694,7 +686,6 @@ a {
   background: white;
   box-shadow: 0px 2px 70px rgba(0, 0, 0, 0.06);
   border-radius: 18px;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1095,7 +1086,7 @@ button[type="submit"]:hover {
 }
 
 .bentuk {
-  background-color: var(--yellow);
+  background-color: var(--beige);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1572,6 +1563,38 @@ button[type="submit"]:hover {
   font-weight: bold;
 }
 
+.listartikel {
+  background-color: var(--pink);
+  padding: 5rem;
+  padding-top: 10rem;
+  padding-bottom: 10rem;
+}
+
+.desainaneh {
+  position: absolute;
+  top: -130px;
+}
+
+.listartikel .outer {
+  margin-bottom: 15rem;
+}
+
+.listartikel .card {
+  text-align: start;
+}
+
+.artikel {
+  text-align: justify;
+}
+
+.artikel ul {
+  padding-left: 2rem;
+}
+
+.artikel li {
+  list-style-type: circle;
+}
+
 /* Mobile */
 
 @media screen and (max-width: 768px) {
@@ -1996,3 +2019,25 @@ button[type="submit"]:hover {
   opacity: 1;
   transform: translateY(0) translateX(0);
 }
+
+
+CREATE TABLE pertanyaan (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    ilustrasi_soal VARCHAR(255),
+    pertanyaan TEXT NOT NULL,
+    tipe_soal ENUM('pilihan_ganda', 'essay') NOT NULL,
+    pilihan_a VARCHAR(255),
+    pilihan_b VARCHAR(255),
+    pilihan_c VARCHAR(255),
+    pilihan_d VARCHAR(255)
+);
+
+
+CREATE TABLE jawaban (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_user INT NOT NULL,
+    id_soal INT NOT NULL,
+    jawaban TEXT,
+    FOREIGN KEY (id_soal) REFERENCES pertanyaan(id),
+    FOREIGN KEY (id_user) REFERENCES users(id_user)
+);

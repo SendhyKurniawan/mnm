@@ -13,9 +13,9 @@ function input($data)
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = input($_POST["email"]);
     $nama = input($_POST["nama"]);
-    $nim = input($_POST["nim"]);
+    $no_telepon = input($_POST["no_telepon"]);
     $password = input($_POST["password"]);
-    $confirm_password = input($_POST["password"]);
+    $confirm_password = input($_POST["confirm_password"]);
 
     // Validasi data
     if ($password !== $confirm_password) {
@@ -25,8 +25,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Enkripsi kata sandi menggunakan SHA-256
     $hashed_password = hash('sha256', $password);
 
+    // Mendapatkan tanggal saat ini
+    $tanggal_daftar = date('Y-m-d H:i:s');
+
     // Query untuk menyimpan data ke database
-    $sql = "INSERT INTO users (nim, nama, email, password) VALUES ('$nim', '$nama', '$email', '$hashed_password')";
+    $sql = "INSERT INTO users (no_telepon, nama, email, password, tanggal_daftar) VALUES ('$no_telepon', '$nama', '$email', '$hashed_password', '$tanggal_daftar')";
 
     if ($conn->query($sql) === TRUE) {
         header("Location: loginpage.php");
@@ -52,7 +55,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <section class="register grid2c">
         <div class="register-wrap">
             <div class="registertitle-wrap pv">
-                <div class="registertitle  fade-in right">Selamat Datang Kembali!</div>
+                <div class="registertitle fade-in right">Selamat Datang Kembali!</div>
                 <div class="registersubtitle fade-in right">Silakan masukan akun Anda.</div>
             </div>
             <form action="" method="post" class="fade-in right">
@@ -66,8 +69,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <input type="email" id="email" name="email" placeholder="Masukkan Email Anda" required>
                     </div>
                     <div>
-                        <label for="nim">NIM</label>
-                        <input type="number" id="nim" name="nim" placeholder="Masukkan NIM Anda" required>
+                        <label for="no_telepon">No Telepon</label>
+                        <input type="text" id="no_telepon" name="no_telepon" placeholder="Masukkan No Telepon Anda" required>
                     </div>
                 </div>
                 <div>
@@ -75,8 +78,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <input type="password" id="password" name="password" placeholder="Masukkan Kata Sandi Anda" required>
                 </div>
                 <div>
-                    <label for="password">Konfirmasi Sandi Anda</label>
-                    <input type="password" id="password" name="password" placeholder="Masukkan Kata Sandi Anda" required>
+                    <label for="confirm_password">Konfirmasi Sandi Anda</label>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Masukkan Kata Sandi Anda" required>
                 </div>
                 <div>
                     <button type="submit">Daftar</button>
