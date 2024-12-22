@@ -754,17 +754,21 @@ a {
 }
 
 .questioner {
-  height: 100%;
+  height: 200%;
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
 .quiz-content {
-  width: 80vw;
+  width: 100%;
   font-family: Plus Jakarta Sans;
   padding-top: 5rem;
   padding-bottom: 5rem;
+}
+
+.quiz-content-wrap {
+  justify-content: center;
 }
 
 .quiz-text {
@@ -776,7 +780,6 @@ a {
 
 .container {
   width: 100%;
-  max-width: 500px;
   margin: 0 auto;
   background-color: var(--secondary-color);
   color: var(--primary-color);
@@ -1595,6 +1598,15 @@ button[type="submit"]:hover {
   list-style-type: circle;
 }
 
+.ilustrasisoal {
+  width: 250px;
+  display: block;
+  margin: 0 auto; /* Horizontal center */
+  max-width: 100%; /* Optional: Ensure image doesn't overflow container */
+  height: auto; /* Optional: Maintain aspect ratio */
+  text-align: center;
+}
+
 /* Mobile */
 
 @media screen and (max-width: 768px) {
@@ -2020,24 +2032,3 @@ button[type="submit"]:hover {
   transform: translateY(0) translateX(0);
 }
 
-
-CREATE TABLE pertanyaan (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    ilustrasi_soal VARCHAR(255),
-    pertanyaan TEXT NOT NULL,
-    tipe_soal ENUM('pilihan_ganda', 'essay') NOT NULL,
-    pilihan_a VARCHAR(255),
-    pilihan_b VARCHAR(255),
-    pilihan_c VARCHAR(255),
-    pilihan_d VARCHAR(255)
-);
-
-
-CREATE TABLE jawaban (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    id_user INT NOT NULL,
-    id_soal INT NOT NULL,
-    jawaban TEXT,
-    FOREIGN KEY (id_soal) REFERENCES pertanyaan(id),
-    FOREIGN KEY (id_user) REFERENCES users(id_user)
-);

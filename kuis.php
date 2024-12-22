@@ -63,7 +63,7 @@ include 'header.php';
 ?>
 
 <section class="questioner pv">
-    <div class="questioner-wrap">
+    <div class="questioner-wrap container">
         <form class="quiz-content" method="post" action="">
             <div class="quiz-content-wrap">
                 <?php if ($step == 0) : ?>
@@ -75,7 +75,13 @@ include 'header.php';
                     $currentQuestion = $questions[$step - 1];
                     ?>
                     <p class="quiz-text fade-in bottom"><?php echo ($step) . ". " . htmlspecialchars($currentQuestion['pertanyaan']); ?></p>
-                    <img src="<?php echo htmlspecialchars($currentQuestion['ilustrasi_soal']); ?>" alt="Ilustrasi Soal" class="quiz-image">
+                    
+                    <?php if (!empty($currentQuestion['ilustrasi_soal'])) : ?>
+    <div class="ilustrasisoal-wrap">
+        <img class="ilustrasisoal fade-in bottom" src="<?php echo htmlspecialchars($currentQuestion['ilustrasi_soal']); ?>" alt="Ilustrasi Soal">
+    </div>
+<?php endif; ?>
+
 
                     <?php if ($currentQuestion['tipe_soal'] == 'pilihan_ganda') : ?>
                         <!-- pilihan ganda -->
